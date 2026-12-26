@@ -23,6 +23,11 @@ print(raw_text[:99])
 text = "Hello, world. This, is a test."
 
 # result = re.split(r'(\s)', text) --> some words remain connected to punctuation characters
-result = re.split(r'([,.]|\s)', text)
-result = [item for item in result if item.strip()]
-print(result)
+# result = re.split(r'([,.]|\s)', text)
+preprocessed = re.split(r'([,.:;?_!"()\']|--|\s)', raw_text)
+preprocessed = [item.strip() for item in preprocessed if item.strip()]
+print(preprocessed[:30])
+
+all_words = sorted(set(preprocessed))
+vocab_size = len(all_words)
+print(vocab_size)
